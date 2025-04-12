@@ -1,6 +1,6 @@
-import requests
 import base64
 import csv
+from security import safe_requests
 
 username = "d337f69c0a8b4db5841d08ed55313214"
 password = "dadd178bdf8655e543c4b983a9bf22f0"
@@ -10,7 +10,7 @@ ticker = "AAPL"
 values = []
 for page in range(1, 11):
 
-    r = requests.get("https://api.intrinio.com/prices?identifier=" + ticker  + "&page_number=" + str(page),
+    r = safe_requests.get("https://api.intrinio.com/prices?identifier=" + ticker  + "&page_number=" + str(page),
                     headers={"Authorization": "Basic %s" % b64Val})
     
     for row in r.json()["data"]:
