@@ -3,13 +3,13 @@ from nltk.stem.lancaster import LancasterStemmer
 from nltk.stem import PorterStemmer
 from nltk.corpus import stopwords
 import sys
-import random
 import unicodedata
 import csv
 import re
 import numpy as np
 import tensorflow as tf
 import tflearn
+import secrets
 
 
 # version 2
@@ -129,7 +129,7 @@ def prepare_data():
 
         dataset.append([bow, output])
 
-    random.shuffle(dataset)
+    secrets.SystemRandom().shuffle(dataset)
 
 
 def divide_data(ratio):
