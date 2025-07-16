@@ -7,7 +7,8 @@ import csv
 import json
 import os
 import time
-import requests
+from security import safe_requests
+
 # from http_request_randomizer.requests.proxy.requestProxy import RequestProxy
 
 FIELDS = ['symbol', 'message', 'datetime', 'user', 'message_id']
@@ -46,7 +47,7 @@ api_hits = 0
 while True:
     # response = req_proxy.generate_proxied_request(stocktwit_url)
     try:
-        response = requests.get(stocktwit_url)
+        response = safe_requests.get(stocktwit_url)
     except Exception:
         response = None
 
